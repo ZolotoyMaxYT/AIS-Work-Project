@@ -4,6 +4,9 @@ using System.Text;
 
 namespace BussinesLogic.Interfaces
 {
+    /// <summary>
+    /// Interface for ModDatabase
+    /// </summary>
     public interface IModDatabase : IBasicModDatabase, IModDatabaseCRUDManager, IModDatabaseTagManager, IModDatabaseMinecraftVersionManager, IModDatabaseBanManager, IModDatabaseModListManager
     {
         /// <summary>
