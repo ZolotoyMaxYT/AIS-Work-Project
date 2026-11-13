@@ -16,15 +16,6 @@ namespace BussinesLogic.Classes
         protected IRepository<MinecraftMod> Database;
 
         /// <summary>
-        /// Get list of mods
-        /// </summary>
-        /// <returns>list of mods</returns>
-        protected MinecraftMod[] GetListOfMods()
-        {
-            return (from mod in Database.ReadAll() select mod).ToArray();
-        }
-
-        /// <summary>
         /// Get mod from database
         /// </summary>
         /// <returns>Mod</returns>
@@ -39,6 +30,7 @@ namespace BussinesLogic.Classes
         }
 
         #endregion 
+
         public ModDatabaseMinecraftVersionManager(IRepository<MinecraftMod> database, IBasicModDatabase basicModDatabase)
         {
             Database = database;

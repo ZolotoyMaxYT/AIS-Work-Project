@@ -44,7 +44,6 @@ namespace BussinesLogic
         }
 
         #region BasicModDatabase
-
         public IsNotExistResult GetStringMod(string id, out string result)
         {
             return BasicModDatabase.GetStringMod(id, out result);

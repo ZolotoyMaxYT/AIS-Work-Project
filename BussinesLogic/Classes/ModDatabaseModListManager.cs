@@ -16,30 +16,8 @@ namespace BussinesLogic.Classes
         /// </summary>
         protected IRepository<MinecraftMod> Database;
 
-        /// <summary>
-        /// Get list of mods
-        /// </summary>
-        /// <returns>list of mods</returns>
-        protected MinecraftMod[] GetListOfMods()
-        {
-            return (from mod in Database.ReadAll() select mod).ToArray();
-        }
-
-        /// <summary>
-        /// Get mod from database
-        /// </summary>
-        /// <returns>Mod</returns>
-        protected IsNotExistResult GetMod(string id, out MinecraftMod mod)
-        {
-            mod = null;
-            if (!IsCorrectID(id)) return IsNotExistResult.NotID;
-            var find = Database.ReadByID(id);
-            if (find is null) return IsNotExistResult.IsNotExist;
-            mod = find;
-            return IsNotExistResult.Successful;
-        }
-
         #endregion 
+
         public ModDatabaseModListManager(IRepository<MinecraftMod> database, IBasicModDatabase basicModDatabase)
         {
             Database = database;

@@ -10,6 +10,7 @@ namespace BussinesLogic.Classes
     internal class ModDatabaseTagManager : IModDatabaseTagManager
     {
         #region Protected
+
         /// <summary>
         /// Repository of mods <br/>
         /// </summary>
@@ -39,6 +40,7 @@ namespace BussinesLogic.Classes
         }
 
         #endregion 
+
         public ModDatabaseTagManager(IRepository<MinecraftMod> database, IBasicModDatabase basicModDatabase)
         {
             Database = database;
