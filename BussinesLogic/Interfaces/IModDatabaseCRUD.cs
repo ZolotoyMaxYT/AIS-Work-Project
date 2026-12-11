@@ -1,5 +1,6 @@
 ﻿using DataAccessLayer;
 using Model;
+using Shared;
 using System.Data.Entity;
 
 namespace BussinesLogic.Interfaces
@@ -27,7 +28,7 @@ namespace BussinesLogic.Interfaces
         /// <param name="rank">Rank of mod</param>
         /// <param name="tags">List of mod's tags</param>
         /// <returns>Status of work <see cref="IsExistResult"/></returns>
-        public IsExistResult Create(string id, string name, string description, string author, EntityVersion version, ModMinecraftVersion minecraftVersion, bool isJavaMod, int rank, List<string> tags);
+        public IsExistResult Create(string id, string name, string description, string author, EntityVersion version, ModMinecraftVersion minecraftVersion, bool isJavaMod, int rank, string[] tags);
 
 
         /// <summary>
@@ -41,9 +42,9 @@ namespace BussinesLogic.Interfaces
         /// Read mod from database
         /// </summary>
         /// <param name="id">id of mod</param>
-        /// <param name="mod">const JSON object of mod</param>
+        /// <param name="mod">const data of mod (or null)</param>
         /// <returns>Status of work <see cref="IsNotExistResult"/></returns>
-        public IsNotExistResult Read(string id, out Dictionary<string, object> mod);
+        public IsNotExistResult Read(string id, out MinecraftModDTO data);
 
         /// <summary>
         /// Update mod from database
@@ -56,6 +57,6 @@ namespace BussinesLogic.Interfaces
         /// <param name="rank">Rank of mod</param>
         /// <param name="tags">List of mod's tags</param>
         /// <returns>Status of work <see cref="IsNotExistResult"/></returns>
-        public IsNotExistResult Update(string id, string? name = null, string? description = null, string? author = null, EntityVersion? version = null, int? rank = null, List<string>? tags = null);
+        public IsNotExistResult Update(string id, string? name = null, string? description = null, string? author = null, EntityVersion? version = null, int? rank = null, string[]? tags = null);
     }
 }

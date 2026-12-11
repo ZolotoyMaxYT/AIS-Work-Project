@@ -46,8 +46,8 @@ namespace BussinesLogic.Interfaces
         /// </summary>
         /// <param name="tag">tag</param>
         /// <param name="mods">result list of mods</param>
-        /// <returns>Status of work <see cref="IsNotExistResult"/></returns>
-        public IsNotExistResult GetAllModsWithTag(string tag, out string[] mods);
+        /// <returns>Status of work <see cref="IsNotExistBasicResult"/></returns>
+        public IsNotExistBasicResult GetAllModsWithTag(string tag, out string[] mods);
 
         /// <summary>
         /// Get all tags of mod

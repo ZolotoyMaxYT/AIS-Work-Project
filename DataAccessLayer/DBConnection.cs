@@ -13,7 +13,7 @@ namespace DataAccessLayer
         /// <summary>
         /// Connection to %LOCALAPPDATA%\AIS\Mods\Minecraft.db.
         /// </summary>
-        public static string str = "Data Source=" + Path.Combine(folder, "Minecraft.db");
+        public static string ConnectionPath = "Data Source=" + Path.Combine(folder, "Minecraft.db");
 
         /// <summary>
         /// Create table, if it's not exist
@@ -23,7 +23,7 @@ namespace DataAccessLayer
             if (ready) return;
 
             Directory.CreateDirectory(folder);
-            using (SQLiteConnection con = new SQLiteConnection(str))
+            using (SQLiteConnection con = new SQLiteConnection(ConnectionPath))
             {
                 con.Open();
                 SQLiteCommand cmd = new SQLiteCommand("CREATE TABLE IF NOT EXISTS Records ("+

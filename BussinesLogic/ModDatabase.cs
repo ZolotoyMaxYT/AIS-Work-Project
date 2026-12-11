@@ -2,6 +2,7 @@
 using BussinesLogic.Interfaces;
 using DataAccessLayer;
 using Model;
+using Shared;
 
 namespace BussinesLogic
 {
@@ -80,7 +81,7 @@ namespace BussinesLogic
         {
             return TagManager.AddTag(id, tag);
         }
-        public IsNotExistResult GetAllModsWithTag(string tag, out string[] mods)
+        public IsNotExistBasicResult GetAllModsWithTag(string tag, out string[] mods)
         {
             return TagManager.GetAllModsWithTag(tag, out mods);
         }
@@ -99,7 +100,7 @@ namespace BussinesLogic
         #endregion
 
         #region CRUDManager
-        public IsExistResult Create(string id, string name, string description, string author, EntityVersion version, ModMinecraftVersion minecraftVersion, bool isJavaMod, int rank, List<string> tags)
+        public IsExistResult Create(string id, string name, string description, string author, EntityVersion version, ModMinecraftVersion minecraftVersion, bool isJavaMod, int rank, string[] tags)
         {
             return CRUDManager.Create(id, name, description, author, version, minecraftVersion, isJavaMod, rank, tags);
         }
@@ -107,11 +108,11 @@ namespace BussinesLogic
         {
             return CRUDManager.Delete(id);
         }
-        public IsNotExistResult Read(string id, out Dictionary<string, object> mod)
+        public IsNotExistResult Read(string id, out MinecraftModDTO mod)
         {
             return CRUDManager.Read(id, out mod);
         }
-        public IsNotExistResult Update(string id, string? name = null, string? description = null, string? author = null, EntityVersion? version = null, int? rank = null, List<string>? tags = null)
+        public IsNotExistResult Update(string id, string? name = null, string? description = null, string? author = null, EntityVersion? version = null, int? rank = null, string[]? tags = null)
         {
             return CRUDManager.Update(id, name, description, author, version, rank, tags);
         }
@@ -126,6 +127,11 @@ namespace BussinesLogic
         {
             return ModListManager.GetListOfIDMods();
         }
+        public MinecraftModDTO[] GetListOfMods(string[] idlist)
+        {
+            return ModListManager.GetListOfMods(idlist);
+        }
+
         #endregion
 
         #region MinecraftVersionManager

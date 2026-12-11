@@ -62,7 +62,7 @@ namespace BussinesLogic.Classes
             if (!IsCorrectID(id)) return IsNotExistResult.NotID;
             if (GetMod(id, out MinecraftMod mod) == IsNotExistResult.Successful)
             {
-                result = mod.MinecraftVersion.First <= version && mod.MinecraftVersion.Last >= version;
+                result = mod.MinecraftVersion.IsCorrectFor(version);
                 return IsNotExistResult.Successful;
             }
             return IsNotExistResult.IsNotExist;

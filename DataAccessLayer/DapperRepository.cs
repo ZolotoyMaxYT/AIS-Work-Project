@@ -19,7 +19,7 @@ namespace DataAccessLayer
         {
             if (entity == null || ReadByID(entity.Id) is not null) return false;
 
-            using (SQLiteConnection con = new SQLiteConnection(DBConnection.str))
+            using (SQLiteConnection con = new SQLiteConnection(DBConnection.ConnectionPath))
             {
                 con.Execute($@"
                     INSERT INTO Records (Id, Name, Description, Author, {GetVersion("Version")}, {GetVersion("MinecraftVersionFirst")}, {GetVersion("MinecraftVersionLast")}, IsJavaMod, Rank, Tags, Status)
@@ -30,7 +30,7 @@ namespace DataAccessLayer
 
         public bool Delete(string id)
         {
-            using (SQLiteConnection con = new SQLiteConnection(DBConnection.str))
+            using (SQLiteConnection con = new SQLiteConnection(DBConnection.ConnectionPath))
             {
                 return con.Execute("DELETE FROM Records WHERE Id = @Id", new { Id = id }) > 0;
             }
@@ -38,7 +38,7 @@ namespace DataAccessLayer
 
         public MinecraftMod[] ReadAll()
         {
-            using (SQLiteConnection con = new SQLiteConnection(DBConnection.str))
+            using (SQLiteConnection con = new SQLiteConnection(DBConnection.ConnectionPath))
             {
                 return [.. con.Query<MinecraftMod>("SELECT * FROM Records ORDER BY Id")];
             }
@@ -46,7 +46,7 @@ namespace DataAccessLayer
 
         public MinecraftMod? ReadByID(string id)
         {
-            using (SQLiteConnection con = new SQLiteConnection(DBConnection.str))
+            using (SQLiteConnection con = new SQLiteConnection(DBConnection.ConnectionPath))
             {
                 return con.QueryFirstOrDefault<MinecraftMod>("SELECT * FROM Records WHERE Id = @Id", new { Id = id });
             }
@@ -55,7 +55,7 @@ namespace DataAccessLayer
         public bool Update(MinecraftMod entity)
         {
             if (entity == null) return false;
-            using (SQLiteConnection con = new SQLiteConnection(DBConnection.str))
+            using (SQLiteConnection con = new SQLiteConnection(DBConnection.ConnectionPath))
             {
                 return con.Execute($"UPDATE Records SET Name = @Name, Description = @Description, Author = @Author, {GetVersionUpdate("Version")}, {GetVersionUpdate("MinecraftVersionFirst")}, {GetVersionUpdate("MinecraftVersionLast")}, IsJavaMod = @IsJavaMod, Rank = @Rank, Tags = @Tags, Status = @Status where Id = @Id", entity) > 0;
             }

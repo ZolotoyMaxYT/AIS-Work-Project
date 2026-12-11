@@ -77,6 +77,7 @@ namespace Model
         {
             result = new();
             string text = data.ToLower().Replace(" ", "").Replace("(", "").Replace(")", "");
+            if (text.Length == 0) return false;
             if (text[0] == 'v') text = text.Substring(1);
             string[] args = text.Split('.');
             if (args.Length == 3 && int.TryParse(args[0], out int a) && int.TryParse(args[1], out int b))

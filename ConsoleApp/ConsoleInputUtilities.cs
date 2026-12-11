@@ -1,5 +1,5 @@
 ﻿using Model;
-using BussinesLogic.Interfaces;
+using BussinesLogic;
 
 namespace ConsoleApp
 {

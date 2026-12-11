@@ -1,10 +1,6 @@
 ﻿using BussinesLogic;
-using BussinesLogic.Classes;
-using BussinesLogic.Interfaces;
-using DataAccessLayer;
 using Model;
 using Ninject;
-using System.Data.Entity;
 
 namespace ConsoleApp
 {

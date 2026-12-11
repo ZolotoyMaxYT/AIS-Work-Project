@@ -16,6 +16,12 @@ namespace BussinesLogic
         IsNotExist,
         Successful
     }
+
+    public enum IsNotExistBasicResult
+    {
+        IsNotExist,
+        Successful
+    }
     public enum HasTagResult
     {
         NotID,

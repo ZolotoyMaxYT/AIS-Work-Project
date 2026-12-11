@@ -1,6 +1,7 @@
 ﻿using BussinesLogic.Interfaces;
 using DataAccessLayer;
 using Model;
+using Shared;
 using System;
 using System.Collections.Generic;
 using System.Data.Entity;
@@ -51,6 +52,11 @@ namespace BussinesLogic.Classes
         public string[] GetListOfIDMods()
         {
             return (from mod in Database.ReadAll() where mod.Status != ModStatus.ShadowBanned select mod.Id).ToArray();
+        }
+
+        public MinecraftModDTO[] GetListOfMods(string[] idlist)
+        {
+            return (from mod in Database.ReadAll() where idlist.Contains(mod.Id) select new MinecraftModDTO(mod)).ToArray();
         }
     }
 }

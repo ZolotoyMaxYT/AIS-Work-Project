@@ -1,6 +1,7 @@
 ﻿using BussinesLogic.Interfaces;
 using DataAccessLayer;
 using Model;
+using Shared;
 using System;
 using System.Collections.Generic;
 using System.Data.Entity;
@@ -57,7 +58,7 @@ namespace BussinesLogic.Classes
         }
         #endregion
 
-        public IsExistResult Create(string id, string name, string description, string author, EntityVersion version, ModMinecraftVersion minecraftVersion, bool isJavaMod, int rank, List<string> tags)
+        public IsExistResult Create(string id, string name, string description, string author, EntityVersion version, ModMinecraftVersion minecraftVersion, bool isJavaMod, int rank, string[] tags)
         {
             if (!IsCorrectID(id)) return IsExistResult.NotID;
             return Database.Create(new MinecraftMod(id, name, description, author, version, minecraftVersion, isJavaMod, rank, tags, ModStatus.Active)) ? IsExistResult.Successful : IsExistResult.IsExist;
@@ -69,17 +70,17 @@ namespace BussinesLogic.Classes
             return Database.Delete(id) ? IsNotExistResult.Successful : IsNotExistResult.IsNotExist;
         }
 
-        public IsNotExistResult Read(string id, out Dictionary<string, object> mod)
+        public IsNotExistResult Read(string id, out MinecraftModDTO mod)
         {
             mod = null;
             if (!IsCorrectID(id)) return IsNotExistResult.NotID;
             var data = Database.ReadByID(id);
             if (data is null) return IsNotExistResult.IsNotExist;
-            mod = data.ToJSON();
+            mod = new(data);
             return IsNotExistResult.Successful;
         }
 
-        public IsNotExistResult Update(string id, string? name = null, string? description = null, string? author = null, EntityVersion? version = null, int? rank = null, List<string>? tags = null)
+        public IsNotExistResult Update(string id, string? name = null, string? description = null, string? author = null, EntityVersion? version = null, int? rank = null, string[]? tags = null)
         {
             if (!IsCorrectID(id)) return IsNotExistResult.NotID;
             if (GetMod(id, out MinecraftMod mod) == IsNotExistResult.Successful)

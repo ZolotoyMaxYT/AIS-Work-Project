@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Shared;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -25,5 +26,13 @@ namespace BussinesLogic.Interfaces
         /// </summary>
         /// <returns>list of mods' id</returns>
         public string[] GetListOfIDMods();
+
+
+        /// <summary>
+        /// Get list of mods by list of id
+        /// </summary>
+        /// <param name="idlist">list of id</param>
+        /// <returns>list of mods</returns>
+        public MinecraftModDTO[] GetListOfMods(string[] idlist);
     }
 }

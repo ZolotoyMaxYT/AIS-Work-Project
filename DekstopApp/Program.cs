@@ -1,4 +1,4 @@
-namespace DekstopApp
+namespace View_WinForms
 {
     internal static class Program
     {

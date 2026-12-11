@@ -28,5 +28,10 @@
         {
             return first.Type != last.Type ? new EntityVersion(first.Type, 255, 255, 255) : last;
         }
+
+        public bool IsCorrectFor(EntityVersion version)
+        {
+            return First <= version && Last >= version;
+        }
     }
 }

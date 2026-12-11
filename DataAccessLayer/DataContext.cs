@@ -11,7 +11,7 @@ namespace DataAccessLayer
     {
         public DbSet<MinecraftMod> MinecraftMods { get; set; }
 
-        public DataContext() : base(new SQLiteConnection(DBConnection.str), true) { }
+        public DataContext() : base(new SQLiteConnection(DBConnection.ConnectionPath), true) { }
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {

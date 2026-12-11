@@ -9,16 +9,14 @@
   <Project Path="BussinesLogic/BussinesLogic.csproj">
     <Platform Solution="*|x64" Project="x64" />
   </Project>
-  <Project Path="ConsoleApp/ConsoleApp.csproj">
-    <Platform Solution="*|x64" Project="x64" />
-  </Project>
   <Project Path="DataAccessLayer/DataAccessLayer.csproj" Id="c050d03e-6db9-4222-a131-e0036809d7d0">
-    <Platform Solution="*|x64" Project="x64" />
-  </Project>
-  <Project Path="DekstopApp/DekstopApp.csproj">
     <Platform Solution="*|x64" Project="x64" />
   </Project>
   <Project Path="Model/Model.csproj" Id="2ede12e5-3ce5-4625-ac83-043ab5ce817d">
     <Platform Solution="*|x64" Project="x64" />
   </Project>
+  <Project Path="Presenter/Presenter.csproj" Id="b86316e5-6740-408a-b9fe-b1c626b0fc5c" />
+  <Project Path="Shared/Shared.csproj" Id="c4633235-d4cb-4fea-8cb2-645dc9eb02f3" />
+  <Project Path="View_Console/View_Console.csproj" Id="60f3f189-f8b9-4637-8759-6f9f43bfa5bd" />
+  <Project Path="View_WinForms/View_WinForms.csproj" Id="09bb645b-8389-4ad4-8600-998347f1e7b5" />
 </Solution>

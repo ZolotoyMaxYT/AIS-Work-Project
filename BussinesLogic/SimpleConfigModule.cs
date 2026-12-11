@@ -2,7 +2,10 @@
 using BussinesLogic.Interfaces;
 using DataAccessLayer;
 using Model;
+using Ninject;
 using Ninject.Modules;
+using Shared;
+using System.Configuration;
 
 namespace BussinesLogic
 {
@@ -11,11 +14,26 @@ namespace BussinesLogic
     /// </summary>
     public class SimpleConfigModule : NinjectModule
     {
+        public static string RepositoryType;
         public override void Load()
         {
             // Repository bind
-            Bind<IRepository<MinecraftMod>>().To<DapperRepository>().InSingletonScope();
-            //Bind<IRepository<MinecraftMod>>().To<EntityRepository>().InSingletonScope();
+            string repositoryType = ConfigurationManager.AppSettings["RepositoryType"] ?? "dapper";
+            switch (repositoryType.ToLower().Trim())
+            {
+                case "d":
+                case "dapper":
+                    Bind<IRepository<MinecraftMod>>().To<DapperRepository>().InSingletonScope();
+                    RepositoryType = "DapperRepository";
+                    break;
+
+                case "e":
+                case "entity":
+                default:
+                    RepositoryType = "EntityRepository";
+                    Bind<IRepository<MinecraftMod>>().To<EntityRepository>().InSingletonScope();
+                    break;
+            }
 
             // ModDatabase bind
             Bind<IBasicModDatabase>().To<BasicModDatabase>().InSingletonScope();
@@ -25,6 +43,9 @@ namespace BussinesLogic
             Bind<IModDatabaseModListManager>().To<ModDatabaseModListManager>().InSingletonScope();
             Bind<IModDatabaseTagManager>().To<ModDatabaseTagManager>().InSingletonScope();
             Bind<IModDatabase>().To<ModDatabase>().InSingletonScope();
+
+            // MVP bind
+            Bind <IModel>().To<ModModel>().InSingletonScope();
         }
     }
 }

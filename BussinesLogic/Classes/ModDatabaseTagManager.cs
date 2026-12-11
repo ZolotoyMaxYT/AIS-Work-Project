@@ -111,11 +111,11 @@ namespace BussinesLogic.Classes
             return HasNotTagResult.IsNotExist;
         }
 
-        public IsNotExistResult GetAllModsWithTag(string tag, out string[] mods)
+        public IsNotExistBasicResult GetAllModsWithTag(string tag, out string[] mods)
         {
             mods = (from mod in GetListOfMods() where mod.Status != ModStatus.ShadowBanned && mod.Tags.Split('\n').Contains(tag) select mod.Id).ToArray();
-            if (mods.Length == 0) return IsNotExistResult.IsNotExist;
-            return IsNotExistResult.Successful;
+            if (mods.Length == 0) return IsNotExistBasicResult.IsNotExist;
+            return IsNotExistBasicResult.Successful;
         }
 
         public IsNotExistResult GetAllTags(string id, out string[] result)

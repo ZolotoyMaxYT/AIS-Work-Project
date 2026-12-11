@@ -10,6 +10,7 @@ namespace BussinesLogic.Classes
     public class BasicModDatabase : IBasicModDatabase
     {
         #region Protected
+
         /// <summary>
         /// Repository of mods <br/>
         /// </summary>

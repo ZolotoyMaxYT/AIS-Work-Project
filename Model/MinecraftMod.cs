@@ -83,35 +83,28 @@
         /// </summary>
         public bool IsJavaMod { get; set; } = true;
         public int Rank { get; set; } = 0;
+        /// <summary>
+        /// Array of tags: "[tag1]\n[tag2]\n[tag3]"
+        /// </summary>
         public string Tags { get; set; } = "";
         public ModStatus Status { get; set; } = ModStatus.Active;
-        
-        public MinecraftMod(string id, string name, string description, string author, EntityVersion version, ModMinecraftVersion minecraftVersion, bool isJavaMod, int rank, List<string> tags, ModStatus status)
+
+        public MinecraftMod(string id, string name, string description, string author, EntityVersion version, ModMinecraftVersion minecraftVersion, bool isJavaMod, int rank, string tags, ModStatus status)
         {
-            Id = FormatID(id ,minecraftVersion.First);
-            Name = name; 
+            Id = FormatID(id, minecraftVersion.First);
+            Name = name;
             Description = description;
             Author = author;
-            // Version
-            VersionA = version.A;
-            VersionB = version.B;
-            VersionC = version.C;
-            VersionType = version.Type;
-            // MinecraftVersionFirst
-            MinecraftVersionFirstA = minecraftVersion.First.A;
-            MinecraftVersionFirstB = minecraftVersion.First.B;
-            MinecraftVersionFirstC = minecraftVersion.First.C;
-            MinecraftVersionFirstType = minecraftVersion.First.Type;
-            // MinecraftVersionLast
-            MinecraftVersionLastA = minecraftVersion.Last.A;
-            MinecraftVersionLastB = minecraftVersion.Last.B;
-            MinecraftVersionLastC = minecraftVersion.Last.C;
-            MinecraftVersionLastType = minecraftVersion.Last.Type;
-            IsJavaMod = isJavaMod; 
+            Version = version;
+            MinecraftVersion = minecraftVersion;
+            IsJavaMod = isJavaMod;
             Rank = rank;
-            Tags = string.Join('\n', tags);
+            Tags = tags;
             Status = status;
         }
+
+        public MinecraftMod(string id, string name, string description, string author, EntityVersion version, ModMinecraftVersion minecraftVersion, bool isJavaMod, int rank, string[] tags, ModStatus status) : 
+            this(id, name, description, author, version, minecraftVersion, isJavaMod, rank, string.Join('\n', tags), status) { }
         
         public MinecraftMod() { }
 
@@ -140,7 +133,7 @@
                 { "MinecraftVersion", MinecraftVersion },
                 { "IsJavaMod", IsJavaMod },
                 { "Rank", Rank },
-                { "Tags", Tags.Split('\n') },
+                { "Tags", Tags },
                 { "Status", Status }
             };
         }
