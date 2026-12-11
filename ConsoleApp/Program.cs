@@ -1,9 +1,0 @@
-﻿namespace ConsoleApp;
-
-class Program
-{
-    public static void Main(string[] args)
-    {
-        ProgramActions.MainLoop();
-    }
-}
