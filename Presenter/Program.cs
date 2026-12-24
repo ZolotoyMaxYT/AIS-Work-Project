@@ -9,8 +9,6 @@ using System.Data.Entity;
 
 namespace Presenter
 {
-    // d, e
-    //
     class Program
     {
         static IKernel ninjectKernel = new StandardKernel(new SimpleConfigModule());

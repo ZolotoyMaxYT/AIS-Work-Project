@@ -17,6 +17,9 @@
   </Project>
   <Project Path="Presenter/Presenter.csproj" Id="b86316e5-6740-408a-b9fe-b1c626b0fc5c" />
   <Project Path="Shared/Shared.csproj" Id="c4633235-d4cb-4fea-8cb2-645dc9eb02f3" />
+  <Project Path="Shared_WPF/Shared_WPF.csproj" Id="7d3e379a-a0e0-4ce0-9663-e37555f54811" />
   <Project Path="View_Console/View_Console.csproj" Id="60f3f189-f8b9-4637-8759-6f9f43bfa5bd" />
   <Project Path="View_WinForms/View_WinForms.csproj" Id="09bb645b-8389-4ad4-8600-998347f1e7b5" />
+  <Project Path="View_WPF/View_WPF.csproj" Id="5a21b918-1179-4b36-bc76-1341a9967f78" />
+  <Project Path="WPF_Launcher/WPF_Launcher.csproj" />
 </Solution>
