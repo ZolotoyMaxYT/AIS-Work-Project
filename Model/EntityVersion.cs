@@ -19,6 +19,13 @@ namespace Model
             B = b;
             C = c;
         }
+        public EntityVersion()
+        {
+            Type = TypeVersion.Alpha;
+            A = 1;
+            B = 0;
+            C = 0;
+        }
 
         public override string ToString()
         {

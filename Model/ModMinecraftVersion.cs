@@ -11,6 +11,10 @@
             First = first;
             Last = GetCorrectLastVersion(first, last);
         }
+        public ModMinecraftVersion() : this(new(), new())
+        {
+
+        }
 
         public override string ToString()
         {

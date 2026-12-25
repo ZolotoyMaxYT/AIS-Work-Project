@@ -235,4 +235,23 @@ public class EditableMinecraftModDTO : INotifyPropertyChanged
         string type = IsJavaMod ? "JAVA" : "BEDROCK";
         return $"{prefix}{type} [{Id}] \"{Name}\" {Version} by {Author} [{MinecraftVersion}]";
     }
+
+    /// <summary>
+    /// Formating mod's ID for minecraft's version 
+    /// </summary>
+    /// <param name="id">id of mod</param>
+    /// <param name="minecraftVersion">version of minecraft</param>
+    /// <returns></returns>
+    public static string FormatID(string id, EntityVersion minecraftVersion)
+    {
+        if (minecraftVersion < new EntityVersion(TypeVersion.Beta, 1, 0, 0))
+        {
+            return id.ToLower();
+        }
+        if (minecraftVersion < new EntityVersion(TypeVersion.Release, 1, 0, 0))
+        {
+            return id.ToUpper();
+        }
+        return id;
+    }
 }

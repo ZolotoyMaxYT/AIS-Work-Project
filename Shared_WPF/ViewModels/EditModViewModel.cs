@@ -53,6 +53,6 @@ public class EditModViewModel : BaseViewModel
     {
         var editor = new TextEditor("Tags", string.Join(Environment.NewLine, Mod.Tags));
         editor.ShowDialog();
-        Mod.Tags = editor.Result.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
+        Mod.Tags = editor.Result.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
     }
 }

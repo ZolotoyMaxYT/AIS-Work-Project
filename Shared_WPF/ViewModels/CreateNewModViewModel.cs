@@ -24,6 +24,7 @@ public class CreateNewModViewModel : BaseViewModel
 
     private void Done(object parameter)
     {
+        Mod.Id = MinecraftMod.FormatID(Mod.Id, Mod.MinecraftVersion.First);
         switch (Model.Database.Create(Mod.Id, Mod.Name, Mod.Description, Mod.Author, Mod.Version, Mod.MinecraftVersion, Mod.IsJavaMod, Mod.Rank, Mod.Tags))
         {
             case BussinesLogic.IsExistResult.NotID:
@@ -50,6 +51,6 @@ public class CreateNewModViewModel : BaseViewModel
     {
         var editor = new TextEditor("Tags", string.Join(Environment.NewLine, Mod.Tags));
         editor.ShowDialog();
-        Mod.Tags = editor.Result.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
+        Mod.Tags = editor.Result.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
     }
 }
